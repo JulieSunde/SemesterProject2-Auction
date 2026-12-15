@@ -7,6 +7,7 @@ const createSection = document.getElementById("create-section");
 const createForm = document.getElementById("createListingForm");
 const createMessage = document.getElementById("createMessage");
 const resetFormBtn = document.getElementById("resetFormBtn");
+const submitBtn = createForm.querySelector('button[type="submit"]');
 
 let user = JSON.parse(localStorage.getItem("user")) || null;
 
@@ -336,9 +337,11 @@ function attachDeleteListeners() {
       } catch (err) {
         console.error(err);
         alert("Failed to delete listing");
+        
       }
     });
   });
+  
 }
 
 function attachViewListeners() {
@@ -462,11 +465,39 @@ createForm.addEventListener("submit", async (e) => {
   const description = form.description.value.trim();
   const mediaUrl = form.mediaUrl.value.trim();
 
-  if (!title || !endsAt) {
-    createMessage.textContent = "Title and end date are required.";
+if (!title || !description || !endsAt) {
+  createMessage.textContent = "Title, description and end date are required.";
+  createMessage.className = "text-sm text-red-500";
+  return;
+}
+
+const endDate = new Date(endsAt);
+
+if (Number.isNaN(endDate.getTime())) {
+  createMessage.textContent = "Please enter a valid end date.";
+  createMessage.className = "text-sm text-red-500";
+  return;
+}
+
+if (endDate <= new Date()) {
+  createMessage.textContent = "The end date must be in the future.";
+  createMessage.className = "text-sm text-red-500";
+  return;
+}
+
+if (mediaUrl) {
+  try {
+    const url = new URL(mediaUrl);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw new Error("Invalid protocol");
+    }
+  } catch {
+    createMessage.textContent = "Please enter a valid image URL.";
     createMessage.className = "text-sm text-red-500";
     return;
   }
+}
 
   const body = {
     title,
@@ -474,7 +505,8 @@ createForm.addEventListener("submit", async (e) => {
     endsAt: new Date(endsAt).toISOString(),
     media: mediaUrl ? [{ url: mediaUrl, alt: title }] : []
   };
-
+submitBtn.disabled = true;
+submitBtn.textContent = "Creating...";
   try {
     const res = await fetch(`${API_URL}/auction/listings`, {
       method: "POST",
@@ -494,6 +526,9 @@ createForm.addEventListener("submit", async (e) => {
     console.error(err);
     createMessage.textContent = err.message || "Failed to create listing";
     createMessage.className = "text-sm text-red-500";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Create Listing";
   }
 });
 
