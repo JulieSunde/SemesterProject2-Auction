@@ -1,7 +1,6 @@
 import { API_URL } from "./auth/config.js";
 import { setupHamburgerMenu } from "../js/hamburger.js";
 
-const apiKey = "c792f01b-a403-4b8b-8dcb-86fd6c4c3c19";
 const sidebarContainer = document.getElementById("sidebar-container");
 
 let user = JSON.parse(localStorage.getItem("user"));
@@ -12,8 +11,8 @@ async function fetchUserProfile() {
     const res = await fetch(`${API_URL}/auction/profiles/${user.name}`, {
       headers: {
         Authorization: `Bearer ${user.accessToken}`,
-        "X-Noroff-API-Key": apiKey
-      }
+        "X-Noroff-API-Key": user.apiKey,
+      },
     });
     const data = await res.json();
     return data.data;
@@ -80,38 +79,42 @@ function renderLoginForm() {
     const formData = new FormData(loginForm);
     const data = {
       email: formData.get("email"),
-      password: formData.get("password")
+      password: formData.get("password"),
     };
 
     try {
       const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
       });
       const loginData = await res.json();
-      if (!res.ok) throw new Error(loginData.errors?.[0]?.message || "Login failed.");
+      if (!res.ok)
+        throw new Error(loginData.errors?.[0]?.message || "Login failed.");
 
       const keyRes = await fetch(`${API_URL}/auth/create-api-key`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${loginData.data.accessToken}`
+          Authorization: `Bearer ${loginData.data.accessToken}`,
         },
-        body: JSON.stringify({ name: "auction-client-key" })
+        body: JSON.stringify({ name: "auction-client-key" }),
       });
       const keyData = await keyRes.json();
-      if (!keyRes.ok) throw new Error(keyData.errors?.[0]?.message || "Failed to create API key.");
+      if (!keyRes.ok)
+        throw new Error(
+          keyData.errors?.[0]?.message || "Failed to create API key.",
+        );
 
       user = {
         name: loginData.data.name,
         email: loginData.data.email,
         accessToken: loginData.data.accessToken,
-        apiKey: keyData.data.key
+        apiKey: keyData.data.key,
       };
       localStorage.setItem("user", JSON.stringify(user));
 
-      renderSidebar(); 
+      renderSidebar();
     } catch (err) {
       message.textContent = err.message;
       message.classList.add("text-red-500");
@@ -139,8 +142,8 @@ async function renderSidebar() {
           </button>
 
       <div class="flex flex-col items-center mt-10">
-        <img src="${profile.avatar?.url || 'https://via.placeholder.com/100'}" 
-             alt="${profile.avatar?.alt || 'User avatar'}" 
+        <img src="${profile.avatar?.url || "https://via.placeholder.com/100"}"
+             alt="${profile.avatar?.alt || "User avatar"}"
              class="w-28 h-28 rounded-full mb-4 object-cover border-2 border-gray-300">
         <h2 class="text-xl font-bold">${profile.name}</h2>
         <p class="text-gray-300 mt-1">Credits: <strong>${profile.credits}</strong></p>

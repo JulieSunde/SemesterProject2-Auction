@@ -38,14 +38,16 @@ if (loginForm) {
       const keyData = await keyRes.json();
 
       if (!keyRes.ok) {
-        throw new Error(keyData.errors?.[0]?.message || "Failed to create API key.");
+        throw new Error(
+          keyData.errors?.[0]?.message || "Failed to create API key.",
+        );
       }
 
       const user = {
         name: loginData.data.name,
         email: loginData.data.email,
         accessToken: loginData.data.accessToken,
-        apiKey: keyData.data.key, 
+        apiKey: keyData.data.key,
       };
 
       localStorage.setItem("user", JSON.stringify(user));
@@ -57,7 +59,6 @@ if (loginForm) {
       setTimeout(() => {
         window.location.href = "index.html";
       }, 1000);
-
     } catch (err) {
       message.textContent = err.message;
       message.classList.add("text-red-500");
