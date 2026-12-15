@@ -1,7 +1,6 @@
 import { API_URL } from "./auth/config.js";
 import { setupHamburgerMenu } from "../js/hamburger.js";
 
-const apiKey = "c792f01b-a403-4b8b-8dcb-86fd6c4c3c19";
 const sidebarContainer = document.getElementById("sidebar-container");
 
 let user = JSON.parse(localStorage.getItem("user"));
@@ -12,7 +11,7 @@ async function fetchUserProfile() {
     const res = await fetch(`${API_URL}/auction/profiles/${user.name}`, {
       headers: {
         Authorization: `Bearer ${user.accessToken}`,
-        "X-Noroff-API-Key": apiKey
+        "X-Noroff-API-Key": user.apiKey
       }
     });
     const data = await res.json();

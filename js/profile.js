@@ -1,7 +1,6 @@
 import { API_URL } from "../js/auth/config.js";
 import { setupHamburgerMenu } from "../js/hamburger.js";
 
-const apiKey = "c792f01b-a403-4b8b-8dcb-86fd6c4c3c19";
 const sidebarContainer = document.getElementById("sidebar-container");
 const ownListingsContainer = document.getElementById("ownListings");
 const createSection = document.getElementById("create-section");
@@ -15,7 +14,7 @@ function authHeaders(includeContentType = true) {
   const h = {};
   if (includeContentType) h["Content-Type"] = "application/json";
   if (user?.accessToken) h["Authorization"] = `Bearer ${user.accessToken}`;
-  if (apiKey) h["X-Noroff-API-Key"] = apiKey;
+  if (user?.apiKey) h["X-Noroff-API-Key"] = user.apiKey;
   return h;
 }
 
