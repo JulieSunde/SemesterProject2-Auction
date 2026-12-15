@@ -1,84 +1,88 @@
-# Semester Prosject: Auction House
+# Auction House – Semester Project 2
 
-Auction House is a responsive and interactive auction platform designed to allow users to see listings, create listings, place bids, and track their credit balance. It provides a seamless way for users to engage in buying and selling items in a secure and user-friendly environment.
+Auction House is a responsive online auction platform where users can browse listings, create their own auctions, place bids, and keep track of their available credits.
 
-# Description
+Visitors can explore active listings without logging in. Registered users can access additional features, including creating listings, bidding on items, and managing their profiles.
 
-## The project aims to:
+## Live Demo
 
-- Allow users to create listings with a title, description, deadline, and media gallery.
+[Visit Auction House](https://auctionhouse-sem2.netlify.app/)
 
-- Enable registered users to place bids and view the history of bids on listings.
+## Features
 
-- Provide users with credits to use for bidding and a way to earn credits by selling items.
+### Public features
+- Browse active auction listings.
+- Search listings by title and description.
+- Filter listings by category.
+- View listing details and bid history.
 
-- Offer a visually appealing and accessible interface with easy navigation.
+### Registered user features
+- Register and log in.
+- Log out securely from the application.
+- View profile information and available credits.
+- Update profile avatar.
+- Create auction listings.
+- Place bids on other users' listings.
+- View and manage personal listings.
 
-- Allow non-registered users to browse and search listings.
-
-
-## This project was created using:
+## Technologies
 
 - HTML5
+- Tailwind CSS
+- JavaScript (ES modules)
+- Noroff Auction API
+- Netlify
 
-- CSS3 with Tailwind CSS
+## Getting Started
 
-- JavaScript (ES6+)
+### Prerequisites
 
-- Noroff Auction API - https://docs.noroff.dev/docs/v2/auction-house/listings
+- A modern web browser.
+- Visual Studio Code (recommended).
+- The Live Server extension for Visual Studio Code, or another local static server.
 
-- Netlify (for deployment)
+### Installation
 
-# Set up
-## Installing
+1. Clone the repository:
 
-Follow these steps to get the project up and running locally:
+   ```bash
+   git clone https://github.com/JulieSunde/SemesterProject2-Auction.git
+   ```
 
-- Clone the repository:
+2. Navigate to the project directory:
 
-git clone [https://github.com/JulieKristoffersen/SemesterProject2-Auction.git]
+   ```bash
+   cd SemesterProject2-Auction
+   ```
 
+3. Open the project in Visual Studio Code.
 
-- Open the project directory:
+4. Start the project using Live Server by opening `index.html` and selecting **Open with Live Server**.
 
-cd auction-website
+The application uses JavaScript ES modules and should be opened through a local server rather than directly as a file.
 
+## API
 
-- Open index.html in your browser to view the site.
+This project uses the [Noroff Auction API](https://docs.noroff.dev/docs/v2/auction-house/listings) for authentication, user profiles, listings, and bidding.
 
-- Running
+## Project Links
 
-To preview the site on a local server (optional), you can use a lightweight development server like Live Server:
+- **GitHub repository:** [Auction House](https://github.com/JulieSunde/SemesterProject2-Auction)
+- **Live application:** [Auction House – Netlify](https://auctionhouse-sem2.netlify.app/)
 
-Install Live Server (if you don't already have it):
+## Design and Planning
 
-For Visual Studio Code users: Install the Live Server extension.
+- **Figma prototype:** [View design](https://www.figma.com/site/C4aj2dSz2AMAYixTzuZ69Q/Untitled?node-id=3-53&t=eDMpXH66XB1oP8eJ-1)
+- **Project planning:** [Jira timeline](https://semesterproject-2.atlassian.net/jira/core/projects/AUC/timeline)
 
-Right-click index.html in your editor and select Open with Live Server.
+## User Stories
 
-# Information
-
-Gantt Chart: https://semesterproject-2.atlassian.net/jira/core/projects/AUC/timeline?atlOrigin=eyJpIjoiMTcwODljYjVkZmFmNDc4OWIxODdjYjU5ZWViYjYzNjMiLCJwIjoiaiJ9 and https://trello.com/invite/b/6633c2ce566aca60fd2a52d5/ATTI35291033532a66b16fff2e891d6ae1aaB5328697/auctionhouse-semesterproject 
-
-Design Prototype: https://www.figma.com/site/C4aj2dSz2AMAYixTzuZ69Q/Untitled?node-id=3-53&t=eDMpXH66XB1oP8eJ-1  
-
-Hosted Demo: https://auctionhouse-sem2.netlify.app/ 
-
-# User Stories
-
-- A user with a stud.noroff.no email may register.
-
-- A registered user may login and logout.
-
-- A registered user may update their avatar.
-
-- A registered user may view their total credit.
-
-- A registered user may create a listing with title, deadline, media gallery, and description.
-
-- A registered user may place bids on another user’s listing.
-
-- A registered user may view all bids on a listing.
-
-- An unregistered user may browse and search listings.
-
+- Visitors can browse auction listings without registering.
+- Visitors can search for listings.
+- Users with a valid Noroff student email can register.
+- Registered users can log in and log out.
+- Registered users can view their profile and credits.
+- Registered users can update their avatar.
+- Registered users can create auction listings.
+- Registered users can place bids on other users' listings.
+- Users can view bid history for auction listings.
