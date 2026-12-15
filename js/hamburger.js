@@ -20,7 +20,7 @@ export function setupHamburgerMenu(sidebarSelector = "#sidebar-container") {
     "overflow-y-auto",
     "transition-transform",
     "duration-300",
-    "z-40"
+    "z-40",
   );
 
   if (window.innerWidth < 768) {
@@ -35,7 +35,7 @@ export function setupHamburgerMenu(sidebarSelector = "#sidebar-container") {
   });
 
   document.addEventListener("click", (event) => {
-    if (window.innerWidth >= 768) return; 
+    if (window.innerWidth >= 768) return;
     const isClickInsideSidebar = sidebar.contains(event.target);
     const isClickOnButton = hamburgerBtn.contains(event.target);
     if (!isClickInsideSidebar && !isClickOnButton) {

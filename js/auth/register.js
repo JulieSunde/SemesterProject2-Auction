@@ -26,7 +26,7 @@ if (registerForm) {
 
       if (!res.ok) {
         throw new Error(
-          registerResult.errors?.[0]?.message || "Registration failed."
+          registerResult.errors?.[0]?.message || "Registration failed.",
         );
       }
 
@@ -43,7 +43,7 @@ if (registerForm) {
 
       if (!loginRes.ok) {
         throw new Error(
-          loggedInUser.errors?.[0]?.message || "Automatic login failed."
+          loggedInUser.errors?.[0]?.message || "Automatic login failed.",
         );
       }
 
@@ -60,7 +60,7 @@ if (registerForm) {
 
       if (!keyRes.ok) {
         throw new Error(
-          keyData.errors?.[0]?.message || "Failed to create API key."
+          keyData.errors?.[0]?.message || "Failed to create API key.",
         );
       }
 
